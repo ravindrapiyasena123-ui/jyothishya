@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ප්‍රසංසා ජ්‍යොතිෂ්‍ය ආයතනය</title>
+    
+    <!-- EmailJS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script>
+        (function(){
+            emailjs.init("8kCFs2WX40hP6EwiX");
+        })();
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background: #0a0a0a;
+        }
+
+        .language-switcher {
+            position: fixed;
+            top: 90px;
+            right: 2rem;
+            z-index: 1001;
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        header {
+            background: rgba(10, 10, 30, 0.95);
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 30px rgba(102, 126, 234, 0.3);
+            border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .logo::before {
+            content: "✨";
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.8));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(rgba(10, 10, 26, 0.85), rgba(26, 10, 46, 0.85)), url('https://i.imgur.com/PEFZpq8.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.15) 0%, transparent 50%);
+            animation: gradientMove 10s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, 20px) scale(1.1); }
+        }
+
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.3;
+        }
+
+        .particle:nth-child(1) { width: 80px; height: 80px; top: 20%; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 60px; height: 60px; top: 60%; left: 80%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 100px; height: 100px; top: 40%; left: 60%; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 50px; height: 50px; top: 80%; left: 30%; animation-delay: 6s; }
+        .particle:nth-child(5) { width: 70px; height: 70px; top: 10%; left: 70%; animation-delay: 8s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(90deg); }
+            50% { transform: translateY(-60px) rotate(180deg); }
+            75% { transform: translateY(-30px) rotate(270deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s;
+            background: linear-gradient(135deg, #fff 0%, #667eea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 80px rgba(102, 126, 234, 0.5);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s 0.2s backwards;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero strong {
+            display: block;
+            font-size: 1.8rem;
+            margin-top: 1rem;
+            color: #667eea;
+            animation: fadeInUp 1s 0.3s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s 0.4s backwards;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .about {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a0a2e 100%);
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            color: white;
+            position: relative;
+            padding-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border-radius: 3px;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .qualifications {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 50px rgba(102, 126, 234, 0.3);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: all 0.3s;
+        }
+
+        .qualifications:hover {
+            transform: perspective(1000px) rotateY(0deg) translateY(-10px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.5);
+        }
+
+        .qualifications h3 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .qualifications ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .qualifications li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .qualifications li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .qualifications li:hover {
+            padding-left: 2.5rem;
+            color: white;
+        }
+
+        .services {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #1a0a2e 0%, #0a0a1a 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            position: relative;
+            overflow: hidden;
+            transform: perspective(1000px) rotateX(0deg);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: perspective(1000px) rotateX(5deg) translateY(-20px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            border-color: rgba(102, 126, 234, 0.6);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.6));
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .service-card h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+        }
+
+        .service-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #1a0a2e 0%, #0a0a1a 100%);
+            position: relative;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(10px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 15px rgba(102, 126, 234, 0.6));
+        }
+
+        .contact-item h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 25px;
+            color: white;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-form h3 {
+            margin-bottom: 2rem;
+            color: #667eea;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        footer {
+            background: #0a0a0a;
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            border-top: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(10, 10, 30, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: left 0.3s;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            .language-switcher {
+                top: 80px;
+                right: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero strong {
+                font-size: 1.4rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .qualifications {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-switcher">
+        <button class="lang-btn active" onclick="changeLanguage('si', this)">සිං</button>
+        <button class="lang-btn" onclick="changeLanguage('ta', this)">தமி</button>
+        <button class="lang-btn" onclick="changeLanguage('en', this)">ENG</button>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo" data-si="ප්‍රසංසා ජ්‍යොතිෂ්‍ය" data-ta="பிரசன்சா ஜோதிடம்" data-en="Prasansa Jyotishya">ප්‍රසංසා ජ්‍යොතිෂ්‍ය</div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul id="navMenu">
+                <li><a href="#home" data-si="මුල් පිටුව" data-ta="முதல் பக்கம்" data-en="Home">මුල් පිටුව</a></li>
+                <li><a href="#about" data-si="අප ගැන" data-ta="எங்களை பற்றி" data-en="About">අප ගැන</a></li>
+                <li><a href="#services" data-si="සේවාවන්" data-ta="சேவைகள்" data-en="Services">සේවාවන්</a></li>
+                <li><a href="#contact" data-si="අමතන්න" data-ta="தொடர்பு" data-en="Contact">අමතන්න</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="hero-content">
+            <h1 data-si="ප්‍රසංසා ජ්‍යොතිෂ්‍ය අධ්‍යාපන හා උපදේශන ආයතනය" 
+                data-ta="பிரசன்சா ஜோதிட கல்வி மற்றும் ஆலோசனை நிறுவனம்" 
+                data-en="Prasansa Jyotishya Educational & Counseling Institute">
+                ප්‍රසංසා ජ්‍යොතිෂ්‍ය අධ්‍යාපන හා උපදේශන ආයතනය
+            </h1>
+            <p data-si="මනෝවිද්‍යා උපදේශන, ජ්‍යොතිෂ්‍ය, වාස්තු විද්‍යා හා ධනාත්මක චින්තන" 
+               data-ta="உளவியல் ஆலோசனை, ஜோதிடம், வாஸ்து சாஸ்திரம் மற்றும் நேர்மறை சிந்தனை" 
+               data-en="Psychology Counseling, Astrology, Vastu and Positive Thinking">
+                මනෝවිද්‍යා උපදේශන, ජ්‍යොතිෂ්‍ය, වාස්තු විද්‍යා හා ධනාත්මක චින්තන
+            </p>
+            <strong data-si="රුවන්වැල්ල" data-ta="ரூவன்வெல்ல" data-en="Ruwanwella">රුවන්වැල්ල</strong>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary" data-si="අමතන්න" data-ta="தொடர்பு கொள்ளுங்கள்" data-en="Contact Us">අමතන්න</a>
+                <a href="#services" class="btn btn-secondary" data-si="සේවාවන් බලන්න" data-ta="சேவைகளைக் காண்க" data-en="View Services">සේවාවන් බලන්න</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title" data-si="අප ගැන" data-ta="எங்களை பற்றி" data-en="About Us">අප ගැන</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p data-si="ප්‍රසංසා ජ්‍යොතිෂ්‍ය ආයතනය යනු ජ්‍යොතිෂ්‍ය අධ්‍යාපන, මනෝවිද්‍යා උපදේශන, වාස්තු විද්‍යා හා ධනාත්මක චින්තන මගින් ඔබේ ජීවිතයට නව දිශාවක් ලබා දීමට කැප වූ ආයතනයකි."
+                       data-ta="பிரசன்சா ஜோதிட நிறுவனம் என்பது ஜோதிட கல்வி, உளவியல் ஆலோசனை, வாஸ்து சாஸ்திரம் மற்றும் நேர்மறை சிந்தனை மூலம் உங்கள் வாழ்க்கைக்கு புதிய திசையை வழங்க அர்ப்பணிக்கப்பட்ட நிறுவனமாகும்."
+                       data-en="Prasansa Jyotishya Institute is dedicated to providing a new direction to your life through astrological education, psychological counseling, Vastu science and positive thinking.">
+                        ප්‍රසංසා ජ්‍යොතිෂ්‍ය ආයතනය යනු ජ්‍යොතිෂ්‍ය අධ්‍යාපන, මනෝවිද්‍යා උපදේශන, වාස්තු විද්‍යා හා ධනාත්මක චින්තන මගින් ඔබේ ජීවිතයට නව දිශාවක් ලබා දීමට කැප වූ ආයතනයකි.
+                    </p>
+                    <br>
+                    <p data-si="අප ආයතනයේ නිර්මාතෘ හා ප්‍රධාන උපදේශක විසින් මනෝවිද්‍යා හා උපදේශන පිළිබඳ ඩිප්ලෝමාව සම්පූර්ණ කර ඇති අතර, වසර ගණනාවක පළපුරුද්දක් ජ්‍යොතිෂ්‍ය, වාස්තු විද්‍යා හා අංක විද්‍යාව පිළිබඳ ඇත."
+                       data-ta="எங்கள் நிறுவனத்தின் நிறுவனர் மற்றும் தலைமை ஆலோசகர் உளவியல் மற்றும் ஆலோசனையில் டிப்ளமோவை முடித்துள்ளார், மேலும் ஜோதிடம், வாஸ்து மற்றும் எண்ணியலில் பல வருட அனுபவம் உள்ளது."
+                       data-en="Our institute's founder and chief consultant has completed a diploma in Psychology and Counseling, and has many years of experience in Astrology, Vastu and Numerology.">
+                        අප ආයතනයේ නිර්මාතෘ හා ප්‍රධාන උපදේශක විසින් මනෝවිද්‍යා හා උපදේශන පිළිබඳ ඩිප්ලෝමාව සම්පූර්ණ කර ඇති අතර, වසර ගණනාවක පළපුරුද්දක් ජ්‍යොතිෂ්‍ය, වාස්තු විද්‍යා හා අංක විද්‍යාව පිළිබඳ ඇත.
+                    </p>
+                    <br>
+                    <p data-si="අපගේ සේවාවන් හරහා ඔබට ඔබේ ජීවිතයේ අභියෝග වලට මුහුණ දීමට, ධනාත්මක චින්තනයෙන් පෞරුෂත්වය වර්ධනය කර ගැනීමට හා සාර්ථක අනාගතයක් ගොඩනැගීමට උපකාර කිරීම අපගේ අරමුණයි."
+                       data-ta="எங்கள் சேவைகள் மூலம் உங்கள் வாழ்க்கையில் உள்ள சவால்களை எதிர்கொள்ளவும், நேர்மறை சிந்தனையால் ஆளுமையை மேம்படுத்தவும் மற்றும் வெற்றிகரமான எதிர்காலத்தை கட்டியெழுப்பவும் உதவுவதே எங்கள் நோக்கம்."
+                       data-en="Our goal is to help you face the challenges in your life, develop personality through positive thinking and build a successful future through our services.">
+                        අපගේ සේවාවන් හරහා ඔබට ඔබේ ජීවිතයේ අභියෝග වලට මුහුණ දීමට, ධනාත්මක චින්තනයෙන් පෞරුෂත්වය වර්ධනය කර ගැනීමට හා සාර්ථක අනාගතයක් ගොඩනැගීමට උපකාර කිරීම අපගේ අරමුණයි.
+                    </p>
+                </div>
+                <div class="qualifications">
+                    <h3 data-si="සුදුසුකම් සහ විශේෂත්වය" data-ta="தகுதிகள் மற்றும் சிறப்பு" data-en="Qualifications & Specialization">සුදුසුකම් සහ විශේෂත්වය</h3>
+                    <ul>
+                        <li>DIP IN PSYCHOLOGY AND COUNSELLING</li>
+                        <li data-si="ප්‍රසංසා ජ්‍යොතිෂ්‍ය ගුරුකුල නිර්මාතෘ" data-ta="பிரசன்சா ஜோதிட குருகுலத்தின் நிறுவனர்" data-en="Founder of Prasansa Jyotishya Gurukula">ප්‍රසංසා ජ්‍යොතිෂ්‍ය ගුරුකුල නිර්මාතෘ</li>
+                        <li data-si="ධනාත්මක චින්තන තක්සලාව" data-ta="நேர்மறை சிந்தனை பட்டறை" data-en="Positive Thinking Workshop">ධනාත්මක චින්තන තක්සලාව</li>
+                        <li data-si="පෞරුෂත්ව වර්ධන වැඩසටහන්" data-ta="ஆளுமை மேம்பாட்டு திட்டங்கள்" data-en="Personality Development Programs">පෞරුෂත්ව වර්ධන වැඩසටහන්</li>
+                        <li data-si="අංක විද්‍යාව විශේෂඥ" data-ta="எண்ணியல் நிபுணர்" data-en="Numerology Expert">අංක විද්‍යාව විශේෂඥ</li>
+                        <li data-si="වාස්තු විද්‍යා උපදේශන" data-ta="வாஸ்து ஆலோசனை" data-en="Vastu Consultation">වාස්තු විද්‍යා උපදේශන</li>
+                        <li data-si="ජ්‍යොතිෂ්‍ය විද්‍යා ඉගැන්වීම" data-ta="ஜோதிட கல்வி" data-en="Astrology Education">ජ්‍යොතිෂ්‍ය විද්‍යා ඉගැන්වීම</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title" data-si="අපගේ සේවාවන්" data-ta="எங்கள் சேவைகள்" data-en="Our Services">අපගේ සේවාවන්</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔮</div>
+                    <h3 data-si="ජ්‍යොතිෂ්‍ය කටයුතු" data-ta="ஜோதிட சேவைகள்" data-en="Astrology Services">ජ්‍යොතිෂ්‍ය කටයුතු</h3>
+                    <p data-si="සියලුම ජ්‍යොතිෂ්‍ය කටයුතු විශේෂඥ මට්ටමින් සිදු කරනු ලැබේ. ඔබේ හෝරාව විශ්ලේෂණය කර අනාගතය පිළිබඳ නිවැරදි දැක්ම ලබා ගැනීමට අප සමඟ සම්බන්ධ වන්න."
+                       data-ta="அனைத்து ஜோதிட சேவைகளும் நிபுணத்துவ மட்டத்தில் செய்யப்படுகின்றன. உங்கள் ஜாதகத்தை பகுப்பாய்வு செய்து எதிர்காலத்தைப் பற்றிய சரியான பார்வையைப் பெற எங்களை தொடர்பு கொள்ளுங்கள்."
+                       data-en="All astrology services are conducted at expert level. Contact us to analyze your horoscope and get accurate vision about the future.">සියලුම ජ්‍යොතිෂ්‍ය කටයුතු විශේෂඥ මට්ටමින් සිදු කරනු ලැබේ. ඔබේ හෝරාව විශ්ලේෂණය කර අනාගතය පිළිබඳ නිවැරදි දැක්ම ලබා ගැනීමට අප සමඟ සම්බන්ධ වන්න.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💍</div>
+                    <h3 data-si="මංගල යෝජනා සේවා" data-ta="திருமண பொருத்த சேவைகள்" data-en="Marriage Matching Services">මංගල යෝජනා සේවා</h3>
+                    <p data-si="සියලුම යහපත් ගුරුකම්, ප්‍රසංසා මංගල යෝජනා සේවා සහ මංගල දින නියම කිරීම් සඳහා වෘත්තීය උපදෙස් ලබා ගන්න."
+                       data-ta="அனைத்து நல்ல பொருத்தங்கள், பிரசன்சா திருமண பொருத்த சேவைகள் மற்றும் திருமண நாள் நிர்ணயம் ஆகியவற்றிற்கு தொழில்முறை ஆலோசனை பெறுங்கள்."
+                       data-en="Get professional advice for all good matchings, Prasansa marriage matching services and wedding date fixation.">සියලුම යහපත් ගුරුකම්, ප්‍රසංසා මංගල යෝජනා සේවා සහ මංගල දින නියම කිරීම් සඳහා වෘත්තීය උපදෙස් ලබා ගන්න.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👶</div>
+                    <h3 data-si="ප්‍රසංසා බිළිදු නම්කරණ" data-ta="பிரசன்சா குழந்தை பெயர் வைப்பு" data-en="Prasansa Baby Naming">ප්‍රසංසා බිළිදු නම්කරණ</h3>
+                    <p data-si="ඔබේ දරුවාට ජ්‍යොතිෂ්‍ය විද්‍යාව අනුව ප්‍රසංසා බිළිදු නම්කරණ සේවාව ලබා ගන්න. නිවැරදි හා භාග්‍යවත් නමක් තෝරා ගැනීමට අප උපකාර කරමු."
+                       data-ta="உங்கள் குழந்தைக்கு ஜோதிட சாஸ்திரத்தின்படி பிரசன்சா குழந்தை பெயர் வைக்கும் சேவையைப் பெறுங்கள். சரியான மற்றும் அதிர்ஷ்டமான பெயரை தேர்வு செய்ய நாங்கள் உதவுகிறோம்."
+                       data-en="Get Prasansa baby naming service according to astrology for your child. We help you choose the correct and fortunate name.">ඔබේ දරුවාට ජ්‍යොතිෂ්‍ය විද්‍යාව අනුව ප්‍රසංසා බිළිදු නම්කරණ සේවාව ලබා ගන්න. නිවැරදි හා භාග්‍යවත් නමක් තෝරා ගැනීමට අප උපකාර කරමු.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3 data-si="ජ්‍යොතිෂ්‍ය විද්‍යා ඉගෙන්වීම" data-ta="ஜோதிட கல்வி" data-en="Astrology Education">ජ්‍යොතිෂ්‍ය විද්‍යා ඉගෙන්වීම</h3>
+                    <p data-si="ජ්‍යොතිෂ්‍ය විද්‍යාව ඉගෙන ගැනීමට කැමති අයට සම්පූර්ණ පාඨමාලාවක් ලබා දෙන්නෙමු. මූලික සිට උසස් මට්ටම දක්වා ඉගෙන ගන්න."
+                       data-ta="ஜோதிடத்தை கற்க விரும்புவோருக்கு முழுமையான பாடநெறியை வழங்குகிறோம். அடிப்படை முதல் மேம்பட்ட நிலை வரை கற்றுக்கொள்ளுங்கள்."
+                       data-en="We provide complete course for those who want to learn astrology. Learn from basic to advanced level.">ජ්‍යොතිෂ්‍ය විද්‍යාව ඉගෙන ගැනීමට කැමති අයට සම්පූර්ණ පාඨමාලාවක් ලබා දෙන්නෙමු. මූලික සිට උසස් මට්ටම දක්වා ඉගෙන ගන්න.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3 data-si="වාස්තු විද්‍යාව" data-ta="வாஸ்து சாஸ்திரம்" data-en="Vastu Science">වාස්තු විද්‍යාව</h3>
+                    <p data-si="ඔබේ නිවස හෝ ව්‍යාපාරික ස්ථානය සඳහා වාස්තු විද්‍යා උපදෙස් ලබා ගෙන සමෘද්ධිමත් අනාගතයක් ගොඩනඟන්න."
+                       data-ta="உங்கள் வீடு அல்லது வணிக இடத்திற்கான வாஸ்து ஆலோசனைகளைப் பெற்று செழிப்பான எதிர்காலத்தை உருவாக்குங்கள்."
+                       data-en="Get Vastu advice for your home or business place and build a prosperous future.">ඔබේ නිවස හෝ ව්‍යාපාරික ස්ථානය සඳහා වාස්තු විද්‍යා උපදෙස් ලබා ගෙන සමෘද්ධිමත් අනාගතයක් ගොඩනඟන්න.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔢</div>
+                    <h3 data-si="අංක විද්‍යාව" data-ta="எண்ணியல்" data-en="Numerology">අංක විද්‍යාව</h3>
+                    <p data-si="අංක විද්‍යාව මගින් ඔබේ ජීවිත යථාර්ථය හා අනාගත ගමන විශ්ලේෂණය කර ගැනීමට අප සමඟ සම්බන්ධ වන්න."
+                       data-ta="எண்ணியல் மூலம் உங்கள் வாழ்க்கை யதார்த்தம் மற்றும் எதிர்கால பாதையை பகுப்பாய்வு செய்ய எங்களை தொடர்பு கொள்ளுங்கள்."
+                       data-en="Contact us to analyze your life reality and future path through numerology.">අංක විද්‍යාව මගින් ඔබේ ජීවිත යථාර්ථය හා අනාගත ගමන විශ්ලේෂණය කර ගැනීමට අප සමඟ සම්බන්ධ වන්න.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧠</div>
+                    <h3 data-si="මනෝවිද්‍යා උපදේශන" data-ta="உளவியல் ஆலோசனை" data-en="Psychology Counseling">මනෝවිද්‍යා උපදේශන</h3>
+                    <p data-si="මානසික සෞඛ්‍යය සහ ජීවිත ගැටලු සඳහා වෘත්තීය මනෝවිද්‍යා උපදේශන සේවාව ලබා ගන්න."
+                       data-ta="மன ஆரோக்கியம் மற்றும் வாழ்க்கை சிக்கல்களுக்கான தொழில்முறை உளவியல் ஆலோசனை சேவையைப் பெறுங்கள்."
+                       data-en="Get professional psychology counseling service for mental health and life problems.">මානසික සෞඛ්‍යය සහ ජීවිත ගැටලු සඳහා වෘත්තීය මනෝවිද්‍යා උපදේශන සේවාව ලබා ගන්න.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3 data-si="ධනාත්මක චින්තන වැඩසටහන්" data-ta="நேர்மறை சிந்தனை திட்டங்கள்" data-en="Positive Thinking Programs">ධනාත්මක චින්තන වැඩසටහන්</h3>
+                    <p data-si="ධනාත්මක චින්තන තක්සලාව හරහා ඔබේ පෞරුෂත්වය වර්ධනය කර ගෙන සාර්ථක ජීවිතයක් ගත කරන්න."
+                       data-ta="நேர்மறை சிந்தனை பட்டறை மூலம் உங்கள் ஆளுமையை வளர்த்துக் கொண்டு வெற்றிகரமான வாழ்க்கையை வாழுங்கள்."
+                       data-en="Develop your personality through positive thinking workshop and live a successful life.">ධනාත්මක චින්තන තක්සලාව හරහා ඔබේ පෞරුෂත්වය වර්ධනය කර ගෙන සාර්ථක ජීවිතයක් ගත කරන්න.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;" data-si="අප හා සම්බන්ධ වන්න" data-ta="எங்களை தொடர்பு கொள்ளுங்கள்" data-en="Contact Us">අප හා සම්බන්ධ වන්න</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item" onclick="window.open('tel:0776036819', '_self')">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h3 data-si="දුරකථන" data-ta="தொலைபேசி" data-en="Phone">දුරකථන</h3>
+                            <p>0776036819</p>
+                        </div>
+                    </div>
+                    <div class="contact-item" onclick="window.open('https://wa.me/94776036819', '_blank')">
+                        <div class="contact-icon">💬</div>
+                        <div>
+                            <h3 data-si="WhatsApp" data-ta="WhatsApp" data-en="WhatsApp">WhatsApp</h3>
+                            <p data-si="පණිවිඩයක් යවන්න" data-ta="செய்தி அனுப்பு" data-en="Send Message">පණිවිඩයක් යවන්න</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h3 data-si="විද්‍යුත් තැපෑල" data-ta="மின்னஞ்சல்" data-en="Email">විද්‍යුත් තැපෑල</h3>
+                            <p>ravindrapiyasena123@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h3 data-si="ස්ථානය" data-ta="இடம்" data-en="Location">ස්ථානය</h3>
+                            <p data-si="රුවන්වැල්ල, ශ්‍රී ලංකාව" data-ta="ரூவன்வெல்ல, இலங்கை" data-en="Ruwanwella, Sri Lanka">රුවන්වැල්ල, ශ්‍රී ලංකාව</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div>
+                            <h3 data-si="සේවා කාලය" data-ta="சேவை நேரம்" data-en="Service Hours">සේවා කාලය</h3>
+                            <p data-si="සඳුදා - සෙනසුරාදා: 8:00 - 5:00" data-ta="திங்கள் - சனி: 8:00 - 5:00" data-en="Monday - Saturday: 8:00 - 5:00">සඳුදා - සෙනසුරාදා: 8:00 - 5:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 data-si="පණිවිඩයක් යවන්න" data-ta="செய்தி அனுப்புங்கள்" data-en="Send a Message">පණිවිඩයක් යවන්න</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-si="නම" data-ta="பெயர்" data-en="Name">නම</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-si="විද්‍යුත් තැපෑල / දුරකථන" data-ta="மின்னஞ்சல் / தொலைபேசி" data-en="Email / Phone">විද්‍යුත් තැපෑල / දුරකථන</label>
+                            <input type="text" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-si="පණිවිඩය" data-ta="செய்தி" data-en="Message">පණිවිඩය</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" data-si="යවන්න" data-ta="அனுப்பு" data-en="Send">යවන්න</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-si="&copy; 2024 ප්‍රසංසා ජ්‍යොතිෂ්‍ය අධ්‍යාපන හා උපදේශන ආයතනය. සියලුම හිමිකම් ඇවිරිණි." 
+           data-ta="&copy; 2024 பிரசன்சா ஜோதிட கல்வி மற்றும் ஆலோசனை நிறுவனம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை." 
+           data-en="&copy; 2024 Prasansa Jyotishya Educational & Counseling Institute. All Rights Reserved.">&copy; 2024 ප්‍රසංසා ජ්‍යොතිෂ්‍ය අධ්‍යාපන හා උපදේශන ආයතනය. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+   <script>
+    let currentLang = 'si';
+
+    function changeLanguage(lang, btn) {
+        currentLang = lang;
+
+        document.querySelectorAll('.lang-btn').forEach(b => {
+            b.classList.remove('active');
+        });
+        btn.classList.add('active');
+
+        document.querySelectorAll('[data-si]').forEach(el => {
+            const text = el.getAttribute('data-' + lang);
+            if (!text) return;
+
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                el.placeholder = text;
+            } else {
+                el.textContent = text;
+            }
+        });
+    }
+
+    function toggleMenu() {
+        document.getElementById('navMenu').classList.toggle('active');
+    }
+
+    document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navMenu').classList.remove('active');
+        });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    /* ================= CONTACT FORM ================= */
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        if (!name || !email || !message) {
+            alert({
+                si: "කරුණාකර සියලුම තොරතුරු ඇතුළත් කරන්න",
+                ta: "அனைத்து விவரங்களையும் உள்ளிடவும்",
+                en: "Please fill all fields"
+            }[currentLang]);
+            return;
+        }
+
+        emailjs.send(
+            "service_hwumfsk",
+            "template_m2xci6m",
+            {
+                from_name: name,
+                from_contact: email,
+                message: message
+            }
+        ).then(() => {
+            alert({
+                si: "ස්තූතියි! ඔබේ පණිවිඩය යවනු ලැබීය.",
+                ta: "நன்றி! உங்கள் செய்தி அனுப்பப்பட்டது.",
+                en: "Thank you! Your message has been sent."
+            }[currentLang]);
+
+            document.getElementById("contactForm").reset();
+
+        }).catch(err => {
+            alert({
+                si: "දෝෂයක් සිදුවිය. නැවත උත්සාහ කරන්න.",
+                ta: "பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.",
+                en: "An error occurred. Please try again."
+            }[currentLang]);
+            console.error(err);
+        });
+    });
+
+    /* ================= SCROLL ANIMATION ================= */
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animation = 'fadeInUp 1s ease forwards';
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    document.querySelectorAll('.section-title, .service-card, .contact-item').forEach(el => {
+        el.style.opacity = 0;
+        observer.observe(el);
+    });
+</script>
+
+</body>
+</html>
